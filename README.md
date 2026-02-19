@@ -1,31 +1,32 @@
-# Task 3 - Password Generator (CLI)
+# Password Generator (UI)
 
 ## Features
 - Generates secure random passwords using `secrets`.
-- Supports 3 complexity levels.
+- Desktop UI built with `tkinter`.
+- Toggle buttons for lowercase, uppercase, digits, and symbols.
+- Show/hide password toggle button.
 - Enforces password length from 8 to 64.
 - Guarantees at least one character from each selected character group.
-- Supports repeated generation in one session.
+- Keeps generation history in the app window.
+- One-click copy to clipboard.
 
 ## Requirements
 - Python 3.13 or newer
 
 ## Run
 ```bash
-cd task3_password_generator
+cd Password_generator
 python main.py
 ```
 
 ## Run tests
 ```bash
-cd task3_password_generator
+cd Password_generator
 python -m unittest discover -s tests -p "test_*.py"
 ```
 
-## Sample usage
-```text
-Password Generator
-Enter password length (8-64): 12
-Choose complexity (1/2/3): 3
-Generated password: A9f!m2Q#x1z$
-```
+## Usage
+1. Set password length (8-64).
+2. Toggle character groups you want to include.
+3. Click **Generate Password**.
+4. Optionally use **Show Password**, **Copy**, or **Clear History**.

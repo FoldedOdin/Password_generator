@@ -6,7 +6,12 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from password_generator import build_charset, generate_password, validate_password_policy
+from password_generator import (
+    build_charset,
+    build_charset_from_toggles,
+    generate_password,
+    validate_password_policy,
+)
 
 
 class PasswordGeneratorTests(unittest.TestCase):
@@ -41,6 +46,14 @@ class PasswordGeneratorTests(unittest.TestCase):
         charset = build_charset(3)
         with self.assertRaises(ValueError):
             generate_password(3, charset)
+
+    def test_build_charset_from_toggles_requires_one_group(self) -> None:
+        with self.assertRaises(ValueError):
+            build_charset_from_toggles(False, False, False, False)
+
+    def test_build_charset_from_toggles_uses_selected_groups(self) -> None:
+        charset = build_charset_from_toggles(True, False, True, False)
+        self.assertEqual(set(charset.keys()), {"lowercase", "digits"})
 
 
 if __name__ == "__main__":
